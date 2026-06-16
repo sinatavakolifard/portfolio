@@ -1,75 +1,21 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import styles from "./NavBar.module.css";
 import { RxHamburgerMenu, RxCross2 } from "react-icons/rx";
 import { ImMail4 } from "react-icons/im";
 import { BsLinkedin, BsGithub } from "react-icons/bs";
 
-const NavBar = ({ scroll }: { scroll: (i: number) => void }) => {
-  const [selectedItem, setSelectedItem] = useState(0);
+const NavBar = ({
+  scroll,
+  selected,
+}: {
+  scroll: (i: number) => void;
+  selected: number;
+}) => {
   const [hamburger, setHamburger] = useState(true);
 
-  // const ref = useRef<HTMLInputElement>(null);
   const navBarRef = useRef<HTMLDivElement>(null);
 
   const navItems = ["Home", "About", "Skills", "Projects", "Education"];
-
-  // const handleClick = () => {
-  // ref.current?.scrollIntoView({ behavior: 'smooth' });
-  // };
-
-  // const checkSelectedItem = () => {
-  //   const scrollY = window.scrollY + 200;
-  //   const innerHeight = window.innerHeight;
-  //   if (
-  //     scrollY < 5 * innerHeight &&
-  //     scrollY >= 4 * innerHeight &&
-  //     selectedItem != 4
-  //   ) {
-  //     // console.log(selectedItem)
-  //     setSelectedItem(4);
-  //   } else if (
-  //     scrollY < 4 * innerHeight &&
-  //     scrollY >= 3 * innerHeight &&
-  //     selectedItem != 3
-  //   ) {
-  //     // console.log(selectedItem)
-  //     setSelectedItem(3);
-  //   } else if (
-  //     scrollY < 3 * innerHeight &&
-  //     scrollY >= 2 * innerHeight &&
-  //     selectedItem != 2
-  //   ) {
-  //     // console.log(selectedItem)
-  //     setSelectedItem(2);
-  //   } else if (
-  //     scrollY < 2 * innerHeight &&
-  //     scrollY >= innerHeight &&
-  //     selectedItem != 1
-  //   ) {
-  //     // console.log(selectedItem)
-  //     setSelectedItem(1);
-  //   } else if (scrollY < innerHeight) {
-  //     // console.log(selectedItem)
-  //     setSelectedItem(0);
-  //   }
-  // };
-
-  // const checkNavbar = () => {
-  //   if (window.innerWidth > 1200) {
-  //     setHamburger(false);
-  //   } else {
-  //     setHamburger(true);
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   window.addEventListener("scroll", checkSelectedItem);
-  //   // window.addEventListener("resize", checkNavbar);
-
-  //   return () => {
-  //     window.removeEventListener("scroll", checkSelectedItem);
-  //   };
-  // }, []);
 
   const handleHamburger = () => {
     if (window.innerWidth > 1200) {
@@ -116,13 +62,12 @@ const NavBar = ({ scroll }: { scroll: (i: number) => void }) => {
             <li
               key={index}
               className={[
-                selectedItem === index && styles.selected,
+                selected === index && styles.selected,
                 styles.navItem,
               ].join(" ")}
               onClick={() => {
                 handleHamburger();
                 scroll(index);
-                setSelectedItem(index);
               }}
             >
               {navItem}

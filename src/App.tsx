@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import NavBar from "./components/NavBar";
 import Home from "./components/Home";
 import About from "./components/About";
@@ -12,15 +12,36 @@ function App() {
   const ref2 = useRef<HTMLDivElement>(null);
   const ref3 = useRef<HTMLDivElement>(null);
   const ref4 = useRef<HTMLDivElement>(null);
-  const refs = [ref0, ref1, ref2, ref3, ref4]
+  const refs = [ref0, ref1, ref2, ref3, ref4];
+
+  const [activeSection, setActiveSection] = useState(0);
 
   const scrollToComponent = (componentId: number) => {
     refs[componentId].current?.scrollIntoView({ behavior: "smooth" });
   };
 
+  // Highlight the nav item for whichever section is crossing the middle of the
+  // viewport, so the active item updates as the user scrolls manually too.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const index = refs.findIndex((r) => r.current === entry.target);
+            if (index !== -1) setActiveSection(index);
+          }
+        });
+      },
+      { rootMargin: "-50% 0px -50% 0px" }
+    );
+
+    refs.forEach((r) => r.current && observer.observe(r.current));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
-      <NavBar scroll={(i) => scrollToComponent(i)} />
+      <NavBar selected={activeSection} scroll={(i) => scrollToComponent(i)} />
       <Home ref={refs[0]} />
       <About ref={refs[1]} />
       <Skills ref={refs[2]} />
