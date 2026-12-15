@@ -169,7 +169,6 @@
   border: 1px solid var(--border-strong);
   box-shadow: 0 30px 80px -30px var(--accent-glow);
   overflow: hidden;
-  animation: float 7s ease-in-out infinite;
 }
 
 /* Rotating accent ring around the photo. */
@@ -184,6 +183,7 @@
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   animation: spin 10s linear infinite;
+  will-change: transform;
   z-index: 1;
 }
 
@@ -196,16 +196,6 @@
 @keyframes spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
   }
 }
 
