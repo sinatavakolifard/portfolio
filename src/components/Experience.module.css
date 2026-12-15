@@ -1,129 +1,134 @@
-.container {
-  background-color: var(--darkBackground1);
-  min-height: 100vh;
-  padding: 100px 200px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 50px;
-}
-
-.h2 {
-  color: var(--darkTextColor2);
-  font-weight: bold;
-  font-size: 1.7rem;
-}
-
-.h3 {
-  padding: 0;
+.timeline {
+  list-style: none;
   margin: 0;
-  color: white;
-  font-weight: bold;
-  font-size: 1.5rem;
-}
-
-.h4 {
   padding: 0;
-  margin: 0;
-  color: var(--darkTextColor2);
-  font-weight: bold;
-  font-size: 1.25rem;
+  position: relative;
 }
 
-.jobs {
+/* The vertical line of the timeline. */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 7px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--border) 40%);
+}
+
+.item {
+  position: relative;
+  padding-left: 48px;
+  padding-bottom: 48px;
+}
+
+.item:last-child {
+  padding-bottom: 0;
+}
+
+/* The dot on the line for each job. */
+.item::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--bg);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+.item:first-child::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 18px var(--accent-glow);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.company {
+  font-size: 1.4rem;
+}
+
+.location {
+  font-size: 0.92rem;
+  color: var(--faint);
+}
+
+.period {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.roles {
+  margin: 20px 0;
   display: flex;
   flex-direction: column;
-  gap: 50px;
+  gap: 16px;
 }
 
-.job {
-  padding: 30px 20px;
-  background-color: var(--darkBackground2);
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  border: 2px solid var(--darkTextColor2);
-}
-
-.jobHeader,
 .role {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 0.25s;
 }
 
-.meta {
-  margin: 0;
-  font-size: 1.1rem;
+.role:hover {
+  border-color: var(--border-strong);
+}
+
+.roleTitle {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.roleMeta {
+  margin-top: 2px;
+  font-size: 0.88rem;
+  color: var(--faint);
 }
 
 .points {
-  margin: 5px 0 0;
-  padding-left: 25px;
+  margin-top: 14px;
+  list-style: none;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 1.2rem;
-  line-height: 1.5;
 }
 
-@media only screen and (max-width: 1500px) {
-  .container {
-    padding-left: 150px;
-    padding-right: 150px;
-  }
-
-  .h2 {
-    font-size: 1.6rem;
-  }
-
-  .h3 {
-    font-size: 1.4rem;
-  }
-
-  .points {
-    font-size: 1.1rem;
-  }
+.points li {
+  position: relative;
+  padding-left: 20px;
 }
 
-@media only screen and (max-width: 1200px) {
-  .container {
-    padding: 100px 75px;
-  }
-
-  .h2 {
-    font-size: 1.5rem;
-  }
-
-  .h3 {
-    font-size: 1.3rem;
-  }
-
-  .h4 {
-    font-size: 1.1rem;
-  }
-
-  .points {
-    font-size: 1rem;
-  }
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
 }
 
-@media only screen and (max-width: 900px) {
-  .container {
-    padding-left: 25px;
-    padding-right: 25px;
+@media (max-width: 600px) {
+  .item {
+    padding-left: 32px;
   }
 
-  .h2 {
-    font-size: 1.2rem;
-  }
-
-  .h3 {
-    font-size: 1.1rem;
-  }
-
-  .h4,
-  .meta {
-    font-size: 1rem;
+  .role {
+    padding: 16px 18px;
   }
 }

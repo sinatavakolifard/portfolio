@@ -1,133 +1,156 @@
-.container {
-  background-color: var(--darkBackground2);
-  min-height: 100vh;
-  padding: 100px 200px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 50px;
-}
-
-.h2 {
-  color: var(--darkTextColor2);
-  font-weight: bold;
-  font-size: 1.7rem;
-}
-
-.h3 {
-  padding: 0;
-  margin: 0;
-  color: white;
-  font-weight: bold;
-  font-size: 1.5rem;
-}
-
-.projects {
-  display: flex;
-  flex-direction: column;
-  gap: 50px;
-}
-
-.project {
-  padding: 30px 20px;
-  background-color: var(--darkBackground1);
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
-  border: 2px solid var(--darkTextColor2);
 }
 
-.subtitle {
-  margin: -10px 0 0;
-  color: var(--darkTextColor2);
-  font-size: 1.1rem;
+.featured {
+  grid-column: 1 / -1;
 }
 
-.projectDescription {
-  margin: 0;
-  padding-left: 25px;
+.card {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Accent light that appears at the top of a card on hover. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: 0 24px 50px -30px var(--accent-glow);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.featured .card {
+  background:
+    radial-gradient(700px circle at 100% 0%, rgba(107, 178, 232, 0.08), transparent 50%),
+    var(--surface);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.8rem;
+}
+
+.label {
+  color: var(--accent);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.year {
+  font-family: var(--font-mono);
+  color: var(--faint);
+}
+
+.title {
+  font-size: 1.35rem;
+}
+
+.featured .title {
+  font-size: clamp(1.4rem, 2.5vw, 1.75rem);
+}
+
+.context {
+  font-size: 0.92rem;
+  color: var(--faint);
+}
+
+.points {
+  margin: 8px 0 12px;
+  list-style: none;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 1.3rem;
-  line-height: 1.5;
+  font-size: 0.96rem;
+}
+
+.featured .points {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 32px;
+}
+
+.points li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 .links {
-  color: var(--darkTextColor2);
-  text-decoration: none;
-  transition: 0.5s;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
 }
 
-.links:hover {
-  color: white;
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: color 0.2s;
 }
 
-
-
-@media only screen and (max-width: 1500px) {
-  .container {
-    padding-left: 150px;
-    padding-right: 150px;
-  }
-
-  .h2 {
-    font-size: 1.6rem;
-  }
-
-  .h3 {
-    font-size: 1.4rem;
-  }
-
-  .projectDescription {
-    font-size: 1.2rem;
-  }
+.links a:hover {
+  color: var(--accent);
 }
 
-@media only screen and (max-width: 1200px) {
-  .container {
-    height: auto;
-    padding: 100px 75px;
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
   }
 
-  .h2 {
-    font-size: 1.5rem;
+  .featured .points {
+    grid-template-columns: 1fr;
   }
 
-  .h3 {
-    font-size: 1.3rem;
-  }
-
-  .projectDescription {
-    font-size: 1.1rem;
-  }
-}
-
-@media only screen and (max-width: 900px) {
-  .container {
-    padding-left: 25px;
-    padding-right: 25px;
-  }
-
-  .h2 {
-    font-size: 1.2rem;
-  }
-
-  .h3 {
-    font-size: 1.1rem;
-  }
-
-  .projectDescription {
-    font-size: 1rem;
-  }
-}
-
-@media only screen and (max-height: 850px) {
-  .container {
-    height: auto;
-    padding-top: 100px;
-    padding-bottom: 100px;
+  .card {
+    padding: 22px;
   }
 }

@@ -1,112 +1,76 @@
-import { useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { FiGithub, FiLinkedin, FiMail, FiMenu, FiX } from "react-icons/fi";
+import { profile, sections } from "../data";
 import styles from "./NavBar.module.css";
-import { RxHamburgerMenu, RxCross2 } from "react-icons/rx";
-import { ImMail4 } from "react-icons/im";
-import { BsLinkedin, BsGithub } from "react-icons/bs";
 
-const NavBar = ({
-  scroll,
-  selected,
-}: {
-  scroll: (i: number) => void;
-  selected: number;
-}) => {
-  const [hamburger, setHamburger] = useState(true);
+const NavBar = ({ active }: { active: string }) => {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const navBarRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  const navItems = [
-    "Home",
-    "About",
-    "Experience",
-    "Projects",
-    "Skills",
-    "Education",
-  ];
-
-  const handleHamburger = () => {
-    if (window.innerWidth > 1200) {
-      return;
-    }
-    if (!hamburger && navBarRef && navBarRef.current) {
-      navBarRef.current.style.setProperty("height", "75px");
-    }
-    if (hamburger && navBarRef && navBarRef.current) {
-      // if (window.innerHeight > 600)
-      //   navBarRef.current.style.setProperty("height", "100vh");
-      // else navBarRef.current.style.setProperty("height", "auto");
-      navBarRef.current.style.setProperty("height", "auto");
-    }
-    setHamburger(!hamburger);
-  };
+  // Close the mobile menu when the window grows to desktop width.
+  useEffect(() => {
+    const onResize = () => window.innerWidth > 860 && setOpen(false);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   return (
-    <div ref={navBarRef} className={styles.navBar}>
-      <div className={styles.navIcons}>
-        <div className={styles.logo}>
-          <p className={styles.logoText}>Sina</p>
-        </div>
-        <div className={styles.hamburgerDiv}>
-          {hamburger ? (
-            <RxHamburgerMenu
-              size="35"
-              className={styles.hamburgerIcon}
-              onClick={() => handleHamburger()}
-            />
-          ) : (
-            <RxCross2
-              size="35"
-              className={styles.hamburgerIcon}
-              onClick={() => handleHamburger()}
-            />
-          )}
-        </div>
-      </div>
+    <header
+      className={[
+        styles.nav,
+        scrolled || open ? styles.scrolled : "",
+        open ? styles.open : "",
+      ].join(" ")}
+    >
+      <div className={`container ${styles.inner}`}>
+        <a href="#home" className={styles.logo} onClick={() => setOpen(false)}>
+          {profile.firstName}
+          <span>.</span>
+        </a>
 
-      <div className={styles.navContent}>
-        <ul className={styles.navItems}>
-          {navItems.map((navItem, index) => (
-            <li
-              key={index}
-              className={[
-                selected === index && styles.selected,
-                styles.navItem,
-              ].join(" ")}
-              onClick={() => {
-                handleHamburger();
-                scroll(index);
-              }}
+        <nav className={styles.links} aria-label="Main">
+          {sections.map(({ id, label }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className={active === id ? styles.active : ""}
+              aria-current={active === id ? "true" : undefined}
+              onClick={() => setOpen(false)}
             >
-              {navItem}
-            </li>
+              {label}
+            </a>
           ))}
-        </ul>
-      </div>
+        </nav>
 
-      <div className={styles.navSocialMedia}>
-        <a
-          href="mailto:sinatavakolifard@gmail.com"
-          target="_blank"
-          className={styles.navSocialMediaItem}
+        <div className={styles.social}>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <FiGithub />
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <FiLinkedin />
+          </a>
+          <a href={`mailto:${profile.email}`} aria-label="Email">
+            <FiMail />
+          </a>
+        </div>
+
+        <button
+          className={styles.toggle}
+          onClick={() => setOpen(!open)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
         >
-          <ImMail4 size={30} />
-        </a>
-        <a
-          href="https://www.linkedin.com/in/sinatavakolifard/"
-          target="_blank"
-          className={styles.navSocialMediaItem}
-        >
-          <BsLinkedin size={30} />
-        </a>
-        <a
-          href="https://github.com/sinatavakolifard"
-          target="_blank"
-          className={styles.navSocialMediaItem}
-        >
-          <BsGithub size={30} />
-        </a>
+          {open ? <FiX /> : <FiMenu />}
+        </button>
       </div>
-    </div>
+    </header>
   );
 };
 

@@ -1,109 +1,87 @@
-.container {
-  background-color: var(--darkBackground2);
-  height: 100vh;
-  padding: 0 30%;
+.grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.text {
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
-  gap: 70px;
+  gap: 20px;
+  font-size: 1.1rem;
+  line-height: 1.8;
 }
 
-.h2 {
-  color: var(--darkTextColor2);
-  font-weight: bold;
-  font-size: 1.7rem;
-}
-
-.aboutMeText {
-  font-size: 1.4rem;
-  line-height: 1.5;
-  text-align: justify;
-}
-
-.aboutMeText span{
-  color: white;
-  font-weight: bold;
-}
-
-.contactItems {
-  padding: 0;
+.aside {
   display: flex;
   flex-direction: column;
-  gap: 25px;
-  font-size: 1.3rem;
+  gap: 16px;
 }
 
-.contactItem {
-  list-style-type: none;
+.facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.fact,
+.card {
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.fact dt {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
+
+.fact dd {
+  margin: 4px 0 0;
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.cardTitle {
+  margin-bottom: 12px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
+
+.languages {
+  list-style: none;
   display: flex;
-  flex-direction: row;
-  align-items: center;
+  flex-direction: column;
   gap: 10px;
 }
 
-.links {
-  color: var(--darkTextColor1);
-  text-decoration: none;
-  transition: 0.5s;
+.languages li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text);
+  font-weight: 500;
 }
 
-.links:hover {
-  color: white;
+.level {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.92rem;
+  text-align: right;
 }
 
-
-@media only screen and (max-width: 1500px) {
-  .container {
-    padding-left: 200px;
-    padding-right: 200px;
-  }
-}
-
-@media only screen and (max-width: 1200px) {
-  .container {
-    height: auto;
-    padding: 100px;
-  } 
-
-  .h2 {
-    font-size: 1.4rem;
-  }
-
-  .aboutMeText {
-    font-size: 1.1rem;
-  }
-
-  .contactItems {
-    gap: 15px;
-    font-size: 1.1rem;
-  }
-}
-
-@media only screen and (max-width: 850px) {
-  .container {
-    padding-left: 25px;
-    padding-right: 25px;
-  }
-
-  .h2 {
-    font-size: 1.2rem;
-  }
-
-  .aboutMeText {
-    font-size: 1rem;
-  }
-
-  .contactItems {
-    gap: 10px;
-    font-size: 1rem;
-  }
-}
-
-
-@media only screen and (max-height: 850px) {
-  .container {
-    height: auto;
-    padding-top: 100px;
-    padding-bottom: 100px;
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
   }
 }

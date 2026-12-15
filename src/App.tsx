@@ -1,55 +1,48 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { sections } from "./data";
 import NavBar from "./components/NavBar";
-import Home from "./components/Home";
+import Hero from "./components/Hero";
 import About from "./components/About";
-import Skills from "./components/Skills";
-import Projects from "./components/Projects";
-import Education from "./components/Education";
 import Experience from "./components/Experience";
+import Projects from "./components/Projects";
+import Skills from "./components/Skills";
+import Education from "./components/Education";
+import Footer from "./components/Footer";
 
 function App() {
-  const ref0 = useRef<HTMLDivElement>(null);
-  const ref1 = useRef<HTMLDivElement>(null);
-  const ref2 = useRef<HTMLDivElement>(null);
-  const ref3 = useRef<HTMLDivElement>(null);
-  const ref4 = useRef<HTMLDivElement>(null);
-  const ref5 = useRef<HTMLDivElement>(null);
-  const refs = [ref0, ref1, ref2, ref3, ref4, ref5];
-
-  const [activeSection, setActiveSection] = useState(0);
-
-  const scrollToComponent = (componentId: number) => {
-    refs[componentId].current?.scrollIntoView({ behavior: "smooth" });
-  };
+  const [active, setActive] = useState<string>("home");
 
   // Highlight the nav item for whichever section is crossing the middle of the
-  // viewport, so the active item updates as the user scrolls manually too.
+  // viewport, so the active item updates as the user scrolls.
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = refs.findIndex((r) => r.current === entry.target);
-            if (index !== -1) setActiveSection(index);
-          }
+          if (entry.isIntersecting) setActive(entry.target.id);
         });
       },
       { rootMargin: "-50% 0px -50% 0px" }
     );
 
-    refs.forEach((r) => r.current && observer.observe(r.current));
+    sections.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
     return () => observer.disconnect();
   }, []);
 
   return (
     <>
-      <NavBar selected={activeSection} scroll={(i) => scrollToComponent(i)} />
-      <Home ref={refs[0]} />
-      <About ref={refs[1]} />
-      <Experience ref={refs[2]} />
-      <Projects ref={refs[3]} />
-      <Skills ref={refs[4]} />
-      <Education ref={refs[5]} />
+      <NavBar active={active} />
+      <main>
+        <Hero />
+        <About />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Education />
+      </main>
+      <Footer />
     </>
   );
 }
