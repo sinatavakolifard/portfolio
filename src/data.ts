@@ -26,10 +26,10 @@ export const facts: { label: string; value: string }[] = [
 ];
 
 export const languages: { name: string; level: string }[] = [
-  { name: "English", level: "Full Professional" },
+  { name: "English", level: "C1" },
   { name: "German", level: "B1" },
   { name: "Persian", level: "Native" },
-  { name: "Turkish", level: "Professional Working" },
+  { name: "Turkish", level: "B2" },
 ];
 
 export type Role = {
