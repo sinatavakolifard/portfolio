@@ -12,23 +12,34 @@ import Footer from "./components/Footer";
 function App() {
   const [active, setActive] = useState<string>("home");
 
-  // Highlight the nav item for whichever section is crossing the middle of the
-  // viewport, so the active item updates as the user scrolls.
+  // Highlight the nav item for the last section whose top has passed the
+  // middle of the viewport. At the very bottom of the page, highlight the last
+  // section, since it may be too short to ever reach the middle.
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: "-50% 0px -50% 0px" }
-    );
+    const update = () => {
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setActive(sections[sections.length - 1].id);
+        return;
+      }
+      const middle = window.innerHeight / 2;
+      let current: string = sections[0].id;
+      for (const { id } of sections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= middle) current = id;
+      }
+      setActive(current);
+    };
 
-    sections.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   return (
