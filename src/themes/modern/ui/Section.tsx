@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import Reveal from "./Reveal";
+import Reveal from "../../../shared/Reveal";
 import styles from "./Section.module.css";
 
 type Props = {

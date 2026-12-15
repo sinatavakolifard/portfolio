@@ -1,5 +1,5 @@
-import { about, facts, languages } from "../data";
-import Reveal from "./ui/Reveal";
+import { about, facts, languages } from "../../data";
+import Reveal from "../../shared/Reveal";
 import Section from "./ui/Section";
 import styles from "./About.module.css";
 

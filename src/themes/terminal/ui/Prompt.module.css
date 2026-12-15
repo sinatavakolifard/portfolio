@@ -1,0 +1,16 @@
+.prompt {
+  font-family: var(--font-mono);
+  color: var(--text);
+}
+
+.bracket {
+  color: var(--muted);
+}
+
+.user {
+  color: var(--green);
+}
+
+.path {
+  color: var(--accent);
+}

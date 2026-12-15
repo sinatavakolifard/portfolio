@@ -1,16 +1,26 @@
 import { FiExternalLink, FiGithub } from "react-icons/fi";
-import { projects } from "../data";
-import Reveal from "./ui/Reveal";
+import { projects } from "../../data";
+import Reveal from "../../shared/Reveal";
 import Section from "./ui/Section";
 import { TagList } from "./ui/Tag";
+import Window from "./ui/Window";
 import styles from "./Projects.module.css";
+
+// Folder-style name from the first three words, e.g. "llm-job-matching".
+const slug = (title: string) =>
+  title
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean)
+    .slice(0, 3)
+    .join("-");
 
 const Projects = () => (
   <Section
     id="projects"
     index={3}
     title="Projects"
-    subtitle="Research, personal and open-source work I've built recently."
+    subtitle="ls ~/projects: research, personal and open-source work"
   >
     <div className={styles.grid}>
       {projects.map((project, i) => (
@@ -19,11 +29,11 @@ const Projects = () => (
           delay={project.featured ? 0 : (i % 2) * 100}
           className={project.featured ? styles.featured : ""}
         >
-          <article className={styles.card}>
-            <div className={styles.top}>
-              <span className={styles.label}>{project.label}</span>
+          <Window title={`~/projects/${slug(project.title)}`} bodyClassName={styles.card}>
+            <p className={styles.top}>
+              <span className={styles.comment}>// {project.label}</span>
               {project.year && <span className={styles.year}>{project.year}</span>}
-            </div>
+            </p>
 
             <h3 className={styles.title}>{project.title}</h3>
             <p className={styles.context}>{project.context}</p>
@@ -52,7 +62,7 @@ const Projects = () => (
                 </div>
               )}
             </div>
-          </article>
+          </Window>
         </Reveal>
       ))}
     </div>

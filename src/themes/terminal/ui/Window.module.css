@@ -1,0 +1,123 @@
+.window {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.8);
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.window:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 24px 60px -30px rgba(107, 178, 232, 0.35);
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  padding: 0 6px 0 12px;
+  background: var(--titlebar);
+  border-bottom: 1px solid var(--border);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  gap: 2px;
+}
+
+/* Flat window buttons drawn with CSS: minimize (_), maximize (□), close (×). */
+.controls i {
+  position: relative;
+  width: 26px;
+  height: 22px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.controls i::before,
+.controls i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-color: var(--faint);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.minimize::before {
+  width: 9px;
+  height: 0;
+  margin-top: 3px;
+  border-top: 1.5px solid;
+}
+
+.maximize::before {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid;
+  border-radius: 1px;
+}
+
+.close::before,
+.close::after {
+  width: 11px;
+  height: 0;
+  border-top: 1.5px solid;
+}
+
+.controls .close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.controls .close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.window:hover .controls i::before,
+.window:hover .controls i::after {
+  border-color: var(--muted);
+}
+
+.window:hover .close {
+  background: rgba(237, 85, 59, 0.85);
+}
+
+.window:hover .close::before,
+.window:hover .close::after {
+  border-color: #fff;
+}
+
+.body {
+  flex: 1;
+  padding: 24px;
+}
+
+@media (max-width: 600px) {
+  .body {
+    padding: 18px;
+  }
+}

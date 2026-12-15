@@ -1,0 +1,212 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--nav-height) + 40px) 0 72px;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(640px circle at 70% 35%, rgba(107, 178, 232, 0.14), transparent 60%),
+    radial-gradient(420px circle at 15% 85%, rgba(126, 231, 135, 0.05), transparent 60%);
+}
+
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.terminal {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 28px 30px 30px;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  min-height: 470px;
+}
+
+.line {
+  color: var(--text);
+}
+
+.name {
+  margin: 2px 0 16px;
+  min-height: 1.15em;
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.name :global(.cursor) {
+  width: 0.45em;
+  height: 0.95em;
+  vertical-align: baseline;
+}
+
+/* Lines after `whoami` appear once the name has finished typing. */
+.rest {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.show {
+  opacity: 1;
+  transform: none;
+}
+
+.title {
+  margin-bottom: 14px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.output {
+  margin-bottom: 14px;
+  max-width: 620px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.actions {
+  margin: 8px 0 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: transform 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s, color 0.2s;
+}
+
+.primary {
+  background: var(--accent);
+  color: #06131d;
+  box-shadow: 0 8px 26px -10px var(--accent-glow);
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -10px var(--accent-glow);
+}
+
+.secondary {
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+.secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.social {
+  display: flex;
+  gap: 2px;
+}
+
+.social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  transition: color 0.2s, background 0.2s;
+}
+
+.social a:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.pictureWrap {
+  width: 100%;
+  max-width: 360px;
+  justify-self: center;
+}
+
+.picture {
+  position: relative;
+  aspect-ratio: 1;
+  margin: -24px;
+  background:
+    radial-gradient(circle at 50% 30%, #24435b 0%, #122130 60%, #0c141d 100%);
+  overflow: hidden;
+}
+
+/* Faint CRT scanlines over the photo. */
+.picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.12) 0,
+    rgba(0, 0, 0, 0.12) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 960px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .pictureWrap {
+    order: -1;
+    max-width: 240px;
+  }
+
+  .terminal {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .terminal {
+    padding: 20px 18px 22px;
+    font-size: 0.85rem;
+  }
+
+  .picture {
+    margin: -18px;
+  }
+}

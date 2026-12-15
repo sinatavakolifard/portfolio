@@ -1,5 +1,13 @@
-import { experience } from "../data";
-import Reveal from "./ui/Reveal";
+import { experience } from "../../data";
+
+// A short fake commit hash per job, just for the git-log look.
+const hash = (s: string) =>
+  Array.from(s)
+    .reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7)
+    .toString(16)
+    .padStart(7, "0")
+    .slice(0, 7);
+import Reveal from "../../shared/Reveal";
 import Section from "./ui/Section";
 import { TagList } from "./ui/Tag";
 import styles from "./Experience.module.css";
@@ -9,19 +17,27 @@ const Experience = () => (
     id="experience"
     index={2}
     title="Experience"
-    subtitle="Where I've worked, from embedded test automation to full-stack development."
+    subtitle="git log --career: from embedded test automation to full-stack development"
     alt
   >
     <ol className={styles.timeline}>
-      {experience.map((job) => (
+      {experience.map((job, i) => (
         <li key={job.company} className={styles.item}>
           <Reveal>
-            <div className={styles.head}>
-              <div>
+            <div className={styles.headBlock}>
+              <p className={styles.commit}>
+                <span className={styles.hash}>commit {hash(job.company)}</span>
+                {i === 0 && (
+                  <span className={styles.ref}>
+                    {" "}(<span className={styles.head}>HEAD -&gt; current</span>)
+                  </span>
+                )}
+              </p>
+              <div className={styles.headRow}>
                 <h3 className={styles.company}>{job.company}</h3>
-                <p className={styles.location}>{job.location}</p>
+                <span className={styles.period}>{job.period}</span>
               </div>
-              <span className={styles.period}>{job.period}</span>
+              <p className={styles.location}>{job.location}</p>
             </div>
 
             <div className={styles.roles}>

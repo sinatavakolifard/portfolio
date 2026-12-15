@@ -1,9 +1,15 @@
 import { useEffect, useState } from "react";
-import { FiGithub, FiLinkedin, FiMail, FiMenu, FiX } from "react-icons/fi";
-import { profile, sections } from "../data";
+import { FiGithub, FiLinkedin, FiMail, FiMenu, FiTerminal, FiX } from "react-icons/fi";
+import { profile, sections } from "../../data";
 import styles from "./NavBar.module.css";
 
-const NavBar = ({ active }: { active: string }) => {
+type Props = {
+  active: string;
+  onSwitchTheme: () => void;
+  onPreloadOther: () => void;
+};
+
+const NavBar = ({ active, onSwitchTheme, onPreloadOther }: Props) => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -62,6 +68,20 @@ const NavBar = ({ active }: { active: string }) => {
         </div>
 
         <button
+          type="button"
+          className={styles.themeSwitch}
+          onClick={onSwitchTheme}
+          onMouseEnter={onPreloadOther}
+          onFocus={onPreloadOther}
+          title="Switch to the terminal version of this site"
+          aria-label="Switch to the terminal version of this site"
+        >
+          <FiTerminal aria-hidden="true" />
+          <span>Terminal</span>
+        </button>
+
+        <button
+          type="button"
           className={styles.toggle}
           onClick={() => setOpen(!open)}
           aria-label={open ? "Close menu" : "Open menu"}

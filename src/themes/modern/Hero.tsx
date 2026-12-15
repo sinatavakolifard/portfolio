@@ -1,6 +1,6 @@
 import { FiArrowRight, FiGithub, FiLinkedin, FiMail, FiMapPin } from "react-icons/fi";
-import { profile } from "../data";
-import Reveal from "./ui/Reveal";
+import { profile } from "../../data";
+import Reveal from "../../shared/Reveal";
 import styles from "./Hero.module.css";
 
 const Hero = () => (

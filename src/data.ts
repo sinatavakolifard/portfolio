@@ -99,7 +99,7 @@ export const experience: Job[] = [
   },
   {
     company: "University of Tabriz",
-    location: "Tabriz, Iran",
+    location: "Tabriz",
     period: "Feb 2022 – Jul 2022",
     tags: ["Java", "OOP", "Teaching"],
     roles: [
@@ -117,7 +117,7 @@ export const experience: Job[] = [
   },
   {
     company: "Tab Tarh",
-    location: "Tabriz, Iran",
+    location: "Tabriz",
     period: "Sep 2019 – Dec 2019",
     tags: [],
     roles: [
@@ -254,7 +254,7 @@ export const skills: { title: string; items: string[] }[] = [
 export type Degree = {
   degree: string;
   school: string;
-  location: string;
+  location?: string;
   focus: string;
   period: string;
   logo: string;
@@ -281,7 +281,6 @@ export const education: Degree[] = [
   {
     degree: "Bachelor of Science in Computer Engineering",
     school: "University of Tabriz",
-    location: "Iran",
     focus: "Software Engineering",
     period: "2018 – 2022",
     logo: "/images/tabrizUni-logo.webp",
