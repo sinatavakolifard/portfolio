@@ -1,111 +1,120 @@
 import { forwardRef } from "react";
 import styles from "./Projects.module.css";
 
-const Project = forwardRef<HTMLDivElement>(({}, ref) => {
+type Project = {
+  title: string;
+  subtitle: string;
+  points: string[];
+  links: { label: string; href: string }[];
+};
+
+const projects: Project[] = [
+  {
+    title:
+      "Master's Thesis — Framework for Continuous Data Collection for Human Activity Recognition",
+    subtitle:
+      "2026 · DFKI (Embedded Intelligence) & RPTU Kaiserslautern-Landau · Flutter, FastAPI, PostgreSQL, Docker",
+    points: [
+      "Built a privacy-focused framework for real-world smartphone IMU data collection for large-scale HAR research.",
+      "Developed a Flutter app (Android/iOS) recording 34 Hz IMU data with consent, anonymous profiles and activity labels.",
+      "Implemented a FastAPI and PostgreSQL backend (async SQLAlchemy, Alembic) for compressed data uploads with SHA-256 integrity checks, automatic retries and user-triggered server-side data deletion, covered by pytest suites.",
+      "Added a researcher dashboard for filtering and ZIP export, containerized with Docker Compose and Caddy (HTTPS).",
+    ],
+    links: [
+      {
+        label: "Link to App Repo",
+        href: "https://github.com/sinatavakolifard/dfki_human_activity_recognition",
+      },
+      {
+        label: "Link to Backend Repo",
+        href: "https://github.com/sinatavakolifard/dfki_har_backend",
+      },
+    ],
+  },
+  {
+    title: "EasyGerman — Podcast-to-Vocabulary Learning App",
+    subtitle:
+      "2026 · Personal Project · Python, Flask, React, TypeScript, Whisper, spaCy",
+    points: [
+      "Built an NLP pipeline that transcribes podcasts (Whisper), lemmatizes (spaCy), filters by CEFR level and translates.",
+      "Developed a React/TypeScript web app and CLI on a Flask API with accounts, saved library and favourites (SQLite).",
+      "Added offline translation (Wiktionary + Opus-MT) and self-hosted the app using Cloudflare Tunnel with HTTPS.",
+    ],
+    links: [
+      { label: "Link to Website", href: "https://easygerman.sinacodes.de" },
+      {
+        label: "Link to Github Repo",
+        href: "https://github.com/sinatavakolifard/easygerman",
+      },
+    ],
+  },
+  {
+    title: "Flathunter — Rental Listing Crawler (Open-Source Fork)",
+    subtitle: "2026 · Open-Source Contribution · Python, Flask, Web Scraping",
+    points: [
+      "Refactored the Kleinanzeigen crawler to drop headless Chrome and extracted address and availability information.",
+      "Fixed a data-loss bug where crawls wiped enriched fields, and added a backfill script for unvisited listings.",
+      "Redesigned the Flask UI with an interactive map view, filters, starring and seen-tracking (24 commits, ~4.7k lines).",
+    ],
+    links: [],
+  },
+  {
+    title: "LLM-Based Job Matching & Test-Scoring Pipeline",
+    subtitle: "2026 · Personal Project · Python, Flask, React, Ollama",
+    points: [
+      "Built a Python service that polls four job boards, de-duplicates postings and scores each against a CV via Ollama.",
+      "Iterated the scoring prompt and rubric against manually labelled results to reduce false positives.",
+      "Built a Flask/React dashboard with Telegram alerts, resumable batch processing, rate limiting and retries.",
+    ],
+    links: [],
+  },
+  {
+    title: "Portfolio Website",
+    subtitle: "Personal Project · React, TypeScript",
+    points: [
+      "Designed and built this personal portfolio website to present my background, experience, skills, projects, and education in one place.",
+    ],
+    links: [
+      { label: "Link to Website", href: "https://sinacodes.de" },
+      {
+        label: "Link to Github Repo",
+        href: "https://github.com/sinatavakolifard/portfolio",
+      },
+    ],
+  },
+];
+
+const Projects = forwardRef<HTMLDivElement>(({}, ref) => {
   return (
     <div ref={ref} className={styles.container}>
       <h2 className={styles.h2}>Projects:</h2>
 
       <div className={styles.projects}>
-        <div className={styles.project}>
-          <h3 className={styles.h3}>EasyGerman</h3>
-          <p className={styles.projectDescription}>
-            A full-stack tool that turns German podcast audio into a
-            study-ready vocabulary list. It runs an NLP pipeline using Whisper
-            for transcription and spaCy for lemmatization, then applies
-            frequency-based difficulty filtering and English translations.
-            Built with a Python/Flask back-end and a React 18 front-end, with
-            both a CLI and a web app for saving and re-processing extractions.
-          </p>
-          <a
-            className={styles.links}
-            href="https://easygerman.sinacodes.de"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Link to Website
-          </a>
-          <a
-            className={styles.links}
-            href="https://github.com/sinatavakolifard/easygerman"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Link to Github Repo
-          </a>
-        </div>
-
-        <div className={styles.project}>
-          <h3 className={styles.h3}>Human Activity Recognition (DFKI)</h3>
-          <p className={styles.projectDescription}>
-            A cross-platform mobile application for recognizing human activities
-            from sensor data, built with Flutter and Dart. It is backed by a
-            FastAPI service with a PostgreSQL database that handles data
-            collection, storage, and model serving.
-          </p>
-          <a
-            className={styles.links}
-            href="https://github.com/sinatavakolifard/dfki_human_activity_recognition"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Link to App Repo
-          </a>
-          <a
-            className={styles.links}
-            href="https://github.com/sinatavakolifard/dfki_har_backend"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Link to Backend Repo
-          </a>
-        </div>
-
-        <div className={styles.project}>
-          <h3 className={styles.h3}>Portfolio Website</h3>
-          <p className={styles.projectDescription}>
-            Designed and built this personal portfolio website to present my
-            background, skills, projects, and education in one place, using
-            React 18 and TypeScript.
-          </p>
-          <a
-            className={styles.links}
-            href="https://sinacodes.de"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Link to Website
-          </a>
-          <a
-            className={styles.links}
-            href="https://github.com/sinatavakolifard/portfolio"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Link to Github Repo
-          </a>
-        </div>
-
-        <div className={styles.project}>
-          <h3 className={styles.h3}>Deutsch Artikel Test</h3>
-          <p className={styles.projectDescription}>
-            A web app for practicing the articles (der/die/das) of German words,
-            built with a Node.js/Express.js back-end and a MongoDB database. It
-            includes features such as user authentication, multiple tests, and
-            answer review.
-          </p>
-          <a
-            className={styles.links}
-            href="https://deu.onrender.com"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Link to Website
-          </a>
-        </div>
+        {projects.map((project) => (
+          <div key={project.title} className={styles.project}>
+            <h3 className={styles.h3}>{project.title}</h3>
+            <p className={styles.subtitle}>{project.subtitle}</p>
+            <ul className={styles.projectDescription}>
+              {project.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+            {project.links.map((link) => (
+              <a
+                key={link.href}
+                className={styles.links}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        ))}
       </div>
     </div>
   );
 });
 
-export default Project;
+export default Projects;

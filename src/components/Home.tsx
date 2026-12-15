@@ -13,7 +13,7 @@ const Home = forwardRef<HTMLDivElement>(({}, ref) => {
           </span>
         </p>
         {/* <p><span className={[styles.name, styles.color].join(" ")}></span></p> */}
-        <p>A Software Developer in Test</p>
+        <p>Software Developer & Automation Engineer</p>
       </div>
       <div className={styles.pictureDiv}>
         <img

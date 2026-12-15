@@ -39,7 +39,18 @@
   border: 2px solid var(--darkTextColor2);
 }
 
+.subtitle {
+  margin: -10px 0 0;
+  color: var(--darkTextColor2);
+  font-size: 1.1rem;
+}
+
 .projectDescription {
+  margin: 0;
+  padding-left: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   font-size: 1.3rem;
   line-height: 1.5;
 }

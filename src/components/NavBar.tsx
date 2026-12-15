@@ -15,7 +15,14 @@ const NavBar = ({
 
   const navBarRef = useRef<HTMLDivElement>(null);
 
-  const navItems = ["Home", "About", "Skills", "Projects", "Education"];
+  const navItems = [
+    "Home",
+    "About",
+    "Experience",
+    "Projects",
+    "Skills",
+    "Education",
+  ];
 
   const handleHamburger = () => {
     if (window.innerWidth > 1200) {
@@ -78,7 +85,7 @@ const NavBar = ({
 
       <div className={styles.navSocialMedia}>
         <a
-          href="mailto:tavakolifard.sina@gmail.com"
+          href="mailto:sinatavakolifard@gmail.com"
           target="_blank"
           className={styles.navSocialMediaItem}
         >

@@ -5,6 +5,7 @@ import About from "./components/About";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Education from "./components/Education";
+import Experience from "./components/Experience";
 
 function App() {
   const ref0 = useRef<HTMLDivElement>(null);
@@ -12,7 +13,8 @@ function App() {
   const ref2 = useRef<HTMLDivElement>(null);
   const ref3 = useRef<HTMLDivElement>(null);
   const ref4 = useRef<HTMLDivElement>(null);
-  const refs = [ref0, ref1, ref2, ref3, ref4];
+  const ref5 = useRef<HTMLDivElement>(null);
+  const refs = [ref0, ref1, ref2, ref3, ref4, ref5];
 
   const [activeSection, setActiveSection] = useState(0);
 
@@ -44,9 +46,10 @@ function App() {
       <NavBar selected={activeSection} scroll={(i) => scrollToComponent(i)} />
       <Home ref={refs[0]} />
       <About ref={refs[1]} />
-      <Skills ref={refs[2]} />
+      <Experience ref={refs[2]} />
       <Projects ref={refs[3]} />
-      <Education ref={refs[4]} />
+      <Skills ref={refs[4]} />
+      <Education ref={refs[5]} />
     </>
   );
 }

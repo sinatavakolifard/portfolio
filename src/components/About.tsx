@@ -9,17 +9,21 @@ const About = forwardRef<HTMLDivElement>(({}, ref) => {
       <div>
         <h2 className={styles.h2}>About Me:</h2>
         <p className={styles.aboutMeText}>
-          I am an <span>SDET Automation Engineer</span> and{" "}
-          <span>Full-Stack Web Developer</span> based in Germany, having nearly
-          completed my Master of Science in <span>Computer Science</span> with
-          specializations in <span>Software Engineering</span> and{" "}
-          <span>Intelligent Systems</span>. I specialize in building robust{" "}
-          <span>Test Automation</span> frameworks while developing modern web
-          applications. I am dedicated to ensuring software quality and
-          expanding my expertise in <span>Artificial Intelligence</span> and{" "}
-          <span>Machine Learning</span>. My goal is to use my skills to solve
-          problems in an efficient way and stay at the forefront of innovative
-          technologies.
+          I am a <span>Software Developer</span> and{" "}
+          <span>Automation Engineer</span> based in Düsseldorf, Germany, with
+          more than <span>5 years of experience</span>, including 3 years at{" "}
+          <span>Cinemo</span> building automation frameworks and end-to-end
+          testing of mobile, web, backend and embedded Linux applications using{" "}
+          <span>Python, Selenium, Appium and Playwright</span>. I work with{" "}
+          <span>Jenkins, Docker and GitHub</span> in Agile/Scrum teams, and
+          collaborate with <span>AI agents</span> to develop new features. I am
+          also experienced in <span>full-stack development</span> (React,
+          Node.js, Express.js) and hold a Master of Science in{" "}
+          <span>Computer Science</span> from RPTU Kaiserslautern-Landau.
+        </p>
+        <p className={styles.aboutMeText}>
+          <span>Languages:</span> English (Full Professional) • German (B1) •
+          Persian (Native) • Turkish (Professional Working)
         </p>
       </div>
       <div>
@@ -29,9 +33,9 @@ const About = forwardRef<HTMLDivElement>(({}, ref) => {
             <ImMail4 color="white" size="25"></ImMail4>
             <a
               className={styles.links}
-              href="mailto:tavakolifard.sina@gmail.com"
+              href="mailto:sinatavakolifard@gmail.com"
             >
-              tavakolifard.sina@gmail.com
+              sinatavakolifard@gmail.com
             </a>
           </li>
           <li className={styles.contactItem}>
