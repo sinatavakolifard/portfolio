@@ -14,8 +14,8 @@ export const profile = {
 };
 
 export const about = [
-  "I am a Software Developer and Automation Engineer with more than 5 years of experience, including 3 years at Cinemo building automation frameworks and end-to-end testing of mobile, web, backend and embedded Linux applications using Python, Selenium, Appium and Playwright.",
-  "I work with Jenkins, Docker and GitHub in Agile/Scrum teams, and collaborate with AI agents to develop new features. I am also experienced in full-stack development with React, Node.js and Express.js, and hold a Master of Science in Computer Science from RPTU Kaiserslautern-Landau.",
+  "I am a Software Developer and Automation Engineer with more than 5 years of experience, including 3 years at Cinemo building test automation frameworks and developing features for mobile, web, backend and embedded Linux applications. I am skilled in Python, TypeScript, Playwright, Appium and pytest, with hands-on development in React, Go and Rust.",
+  "I am experienced in orchestrating AI agents and MCP-based workflows for software development, and in CI/CD with Jenkins and Docker in Agile/Scrum teams. I hold a Master of Science in Computer Science from RPTU Kaiserslautern-Landau.",
 ];
 
 export const facts: { label: string; value: string }[] = [
@@ -52,18 +52,20 @@ export const experience: Job[] = [
     company: "Cinemo GmbH",
     location: "Karlsruhe, Germany",
     period: "Dec 2023 – Present",
-    tags: ["Python", "Appium", "Playwright", "Selenium", "Docker", "Jenkins", "Embedded Linux"],
+    tags: ["Python", "TypeScript", "Playwright", "Selenium", "Appium", "pytest", "Go", "Rust", "Jenkins", "Docker", "Embedded Linux", "AI Agents", "MCP"],
     roles: [
       {
         title: "Software Developer in Test & Automation Engineer",
         type: "Full-time · Hybrid",
         period: "Feb 2026 – Present",
         points: [
-          "Implemented a test automation framework covering a wide range of test cases, making the application more reliable.",
-          "Contributed to application development from the very beginning, developing and testing its features simultaneously.",
-          "Collaborated with AI agents to introduce innovative features for backend and embedded Linux products.",
-          "Designed and executed E2E automated tests for embedded, mobile and web applications using tools such as Appium and Playwright.",
-          "Worked on the continuous improvement of testing processes, ensuring delivery of high-quality software.",
+          "Built a reusable test automation framework in Python and TypeScript (Playwright, Appium, pytest) for E2E, smoke, regression and stability testing across mobile, web, backend and embedded Linux apps.",
+          "Tested REST APIs and backend services, automated and manual, using Python, TypeScript, Playwright and Postman.",
+          "Developed React frontend, backend and embedded Linux features in TypeScript, Python, Go and Rust.",
+          "Orchestrated multiple AI agents for planning, coding, testing and review; built agent skills, plugins and MCP tools.",
+          "Reviewed AI-generated code against requirements and standards (human-in-the-loop) and evaluated agent output.",
+          "Introduced parallel test execution and resolved flaky tests in Jenkins CI/CD pipelines, with Allure reporting.",
+          "Set up Raspberry Pi, Radxa and Khadas boards as embedded test and development platforms.",
         ],
       },
       {
@@ -71,10 +73,10 @@ export const experience: Job[] = [
         type: "Part-time · On-site",
         period: "Dec 2023 – Jan 2026",
         points: [
-          "Automated E2E tests for embedded multimedia apps using Python, Selenium and Appium, running in various CI/CD pipelines.",
+          "Automated E2E tests for embedded and Android/iOS apps in Python with Appium (ADB, UiAutomator2, XCUITest).",
+          "Derived test cases from requirements and ran manual and automated test cycles in TestRail and Zephyr.",
           "Investigated failures and pipeline issues, found root causes, and worked closely with developers to resolve defects.",
           "Used Docker to create consistent test environments for both local and CI/CD execution.",
-          "Collaborated daily with developers and QA teams within Agile/Scrum workflows using Jira and Confluence.",
         ],
       },
     ],
@@ -83,16 +85,16 @@ export const experience: Job[] = [
     company: "Pico Company",
     location: "Istanbul, Türkiye",
     period: "Jun 2020 – Sep 2022",
-    tags: ["React", "Node.js", "Express.js", "Python"],
+    tags: ["React", "Node.js", "Express.js", "MongoDB", "Docker", "Python"],
     roles: [
       {
         title: "Full-stack Developer",
         type: "Full-time · Remote",
         period: "Jun 2020 – Sep 2022",
         points: [
-          "Developed full-stack applications using React, Node.js and Express.js, enhancing user experience and functionality.",
-          "Deployed applications on servers, ensuring easier accessibility and higher performance.",
-          "Increased development productivity by automating testing and validation of applications with Python.",
+          "Built a full-stack online shop (React, Node.js, Express.js, MongoDB) for customers and designers receiving orders.",
+          "Containerized the application with Docker and deployed and maintained it on Linux servers.",
+          "Automated testing and validation of the application with Python, reducing manual testing time by ~80%.",
         ],
       },
     ],
@@ -150,7 +152,7 @@ export const projects: Project[] = [
     context: "DFKI (Embedded Intelligence) & RPTU Kaiserslautern-Landau",
     featured: true,
     points: [
-      "Built a privacy-focused framework for real-world smartphone IMU data collection for large-scale HAR research.",
+      "Built a privacy-preserving framework for real-world smartphone IMU data collection for large-scale HAR research.",
       "Developed a Flutter app (Android/iOS) recording 34 Hz IMU data with consent, anonymous profiles and activity labels.",
       "Implemented a FastAPI and PostgreSQL backend (async SQLAlchemy, Alembic) for compressed data uploads with SHA-256 integrity checks, automatic retries and user-triggered server-side data deletion, covered by pytest suites.",
       "Added a researcher dashboard for filtering and ZIP export, containerized with Docker Compose and Caddy (HTTPS).",
@@ -227,11 +229,11 @@ export const projects: Project[] = [
 export const skills: { title: string; items: string[] }[] = [
   {
     title: "Test Automation",
-    items: ["Selenium", "Appium", "Playwright", "pytest", "Postman", "Allure", "E2E Testing", "Quality Engineering"],
+    items: ["Selenium", "Appium", "Playwright", "pytest", "Postman", "Allure", "TestRail", "Zephyr", "E2E Testing"],
   },
   {
     title: "Programming",
-    items: ["Python", "JavaScript", "TypeScript", "Dart", "Go", "Rust", "Java", "HTML"],
+    items: ["Python", "JavaScript", "TypeScript", "Dart", "Go", "Rust", "Java", "Bash", "HTML"],
   },
   {
     title: "Full-Stack",
@@ -247,7 +249,7 @@ export const skills: { title: string; items: string[] }[] = [
   },
   {
     title: "Methods & AI",
-    items: ["Agile / Scrum", "AI Agents", "Ollama (local LLMs)", "PyTorch", "Whisper", "spaCy"],
+    items: ["Agile / Scrum", "AI Agents", "Model Context Protocol (MCP)", "Ollama (local LLMs)", "PyTorch", "Whisper", "spaCy"],
   },
 ];
 
