@@ -27,7 +27,7 @@ export const facts: { label: string; value: string }[] = [
 
 export const languages: { name: string; level: string }[] = [
   { name: "English", level: "C1" },
-  { name: "German", level: "B1" },
+  { name: "German", level: "B2" },
   { name: "Persian", level: "Native" },
   { name: "Turkish", level: "B2" },
 ];
